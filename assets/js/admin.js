@@ -864,6 +864,7 @@
       b: { chave: 'nome',   rotulo: 'Nome do lugar' },
       c: { chave: 'texto',  rotulo: 'Descrição curta' },
       d: { chave: 'link',   rotulo: 'Link', ajuda: 'Site do lugar, página de reserva ou link do Google Maps. Pode ficar vazio.' },
+      temPreco: true,
       semente: function () { return (C.hospedagem && C.hospedagem.sugestoes) || []; }
     },
     faq: {
@@ -878,6 +879,25 @@
       semente: function () { return C.faq || []; }
     }
   };
+
+  function chaveNome(t) {
+    return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  /* compara a lista do painel com as sugestões do conteudo.js:
+     o que é novo, e onde falta só a faixa de preço              */
+  function novidadesHospedagem() {
+    var sementes = SECOES.hospedagens.semente();
+    var atuais = itensSecao('hospedagens');
+    var porNome = {};
+    atuais.forEach(function (x) { porNome[chaveNome(x.nome)] = x; });
+    var novas = [], semPreco = [];
+    sementes.forEach(function (s) {
+      var ja = porNome[chaveNome(s.nome)];
+      if (!ja) novas.push(s);
+      else if (!Number(ja.preco) && Number(s.preco)) semPreco.push({ id: ja._id, preco: Number(s.preco) });
+    });
+    return { novas: novas, semPreco: semPreco, atuais: atuais };
+  }
 
   function textosPublicados() { return Object.keys(estado.textos || {}).length > 0; }
 
@@ -901,7 +921,9 @@
       (s.temIcone ? '<span class="ficha__icone">' + svgIcone(x.icone) + '</span>' : '') +
       '<div class="ficha__corpo">' +
         (olho ? '<span class="ficha__olho">' + escapar(olho) + '</span>' : '') +
-        '<strong>' + escapar(x[s.b.chave] || '(sem título)') + '</strong>' +
+        '<strong>' + escapar(x[s.b.chave] || '(sem título)') +
+          (s.temPreco && Number(x.preco) ? ' <span class="pilula">' + '$$$$'.slice(0, Number(x.preco)) + '</span>' : '') +
+        '</strong>' +
         '<p>' + escapar(x[s.c.chave] || '') + '</p>' +
         (s.d && x[s.d.chave]
           ? '<p style="font-size:.78rem;word-break:break-all"><a href="' + escapar(x[s.d.chave]) +
@@ -918,6 +940,18 @@
     '</div>';
   }
 
+  function avisoNovidadesHospedagem() {
+    var n = novidadesHospedagem();
+    if (!n.novas.length && !n.semPreco.length) return '';
+    var partes = [];
+    if (n.novas.length) partes.push(n.novas.length + (n.novas.length === 1 ? ' sugestão nova' : ' sugestões novas'));
+    if (n.semPreco.length) partes.push('faixa de preço para ' + n.semPreco.length +
+                                       (n.semPreco.length === 1 ? ' lugar' : ' lugares') + ' da sua lista');
+    return '<div class="aviso" style="margin:0 0 1.2rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
+      '<span>Há ' + partes.join(' e ') + '. Nada do que você já editou é alterado.</span>' +
+      '<button class="mini mini--forte" data-atualizar-hospedagens="1">Trazer para a lista</button></div>';
+  }
+
   function blocoSecao(secao) {
     var s = SECOES[secao];
     var lista = itensSecao(secao);
@@ -929,6 +963,7 @@
         '</div>' +
         '<button class="mini mini--forte" data-novo-texto="' + escapar(secao) + '">' + escapar(s.botao) + '</button>' +
       '</div>' +
+      (secao === 'hospedagens' && lista.length ? avisoNovidadesHospedagem() : '') +
       (lista.length
         ? '<div class="fichas">' + lista.map(function (x, i) {
             return fichaHtml(secao, x, i, lista.length);
@@ -1071,6 +1106,16 @@
       $('#ajuda-a').classList.toggle('oculto', !s.a.ajuda);
     }
 
+    $('#campo-preco').classList.toggle('oculto', !s.temPreco);
+    if (s.temPreco) {
+      var precoAtual = Number(x.preco) || 0;
+      $('#grade-preco').innerHTML = [0, 1, 2, 3, 4].map(function (n) {
+        return '<label class="escolha-icone" style="font-size:.95rem;font-weight:600;letter-spacing:.06em">' +
+          '<input type="radio" name="preco" value="' + n + '"' + (n === precoAtual ? ' checked' : '') + '>' +
+          '<span>' + (n ? '$$$$'.slice(0, n) : 'Não mostrar') + '</span></label>';
+      }).join('');
+    }
+
     $('#campo-d').classList.toggle('oculto', !s.d);
     if (s.d) {
       $('#rotulo-d').textContent = s.d.rotulo;
@@ -1105,6 +1150,10 @@
     if (s.a) campos[s.a.chave] = $('#texto-a').value.trim();
     campos[s.b.chave] = titulo;
     campos[s.c.chave] = $('#texto-c').value.trim();
+    if (s.temPreco) {
+      var marcadoPreco = $('input[name=preco]:checked', $('#grade-preco'));
+      campos.preco = marcadoPreco ? Number(marcadoPreco.value) : 0;
+    }
     if (s.d) {
       var link = $('#texto-d').value.trim();
       if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
@@ -1507,10 +1556,40 @@
       b.disabled = true;
       Promise.all(lote.map(function (x, n) {
         return DADOS.salvarItemTexto(d.semear, d.semear.charAt(0) + 's' + n, {
-          regiao: x.regiao || '', nome: x.nome || '', texto: x.texto || '', link: x.link || '', ordem: n
+          regiao: x.regiao || '', nome: x.nome || '', texto: x.texto || '', link: x.link || '',
+          preco: Number(x.preco) || 0, ordem: n
         });
       }))
         .then(function () { aviso(lote.length + ' sugestões carregadas. Revise antes de divulgar.'); })
+        .catch(function (err) { b.disabled = false; aviso(explicarErro(err), true); });
+
+    } else if (d.atualizarHospedagens) {
+      var nov = novidadesHospedagem();
+      var sementesTodas = SECOES.hospedagens.semente();
+      b.disabled = true;
+
+      /* a ordem das regiões segue a das sugestões: quem é região nova
+         entra na posição em que aparece lá                            */
+      var posRegiao = {};
+      sementesTodas.forEach(function (s, n) { if (posRegiao[s.regiao] === undefined) posRegiao[s.regiao] = n; });
+      var base = Date.now();
+      var gravacoes = [];
+      nov.novas.forEach(function (x, n) {
+        gravacoes.push(DADOS.salvarItemTexto('hospedagens', 'hn' + (base + n).toString(36), {
+          regiao: x.regiao || '', nome: x.nome || '', texto: x.texto || '', link: x.link || '',
+          preco: Number(x.preco) || 0, ordem: (posRegiao[x.regiao] || 0) * 100 + n
+        }));
+      });
+      nov.semPreco.forEach(function (x) {
+        gravacoes.push(DADOS.salvarItemTexto('hospedagens', x.id, { preco: x.preco }));
+      });
+      /* reposiciona as que já existiam para as regiões ficarem na ordem certa */
+      nov.atuais.forEach(function (x, n) {
+        var pr = posRegiao[x.regiao];
+        if (pr !== undefined) gravacoes.push(DADOS.salvarItemTexto('hospedagens', x._id, { ordem: pr * 100 + 50 + n }));
+      });
+      Promise.all(gravacoes)
+        .then(function () { aviso('Lista de hospedagem atualizada. Revise antes de divulgar.'); })
         .catch(function (err) { b.disabled = false; aviso(explicarErro(err), true); });
 
     } else if (d.novoTexto) {

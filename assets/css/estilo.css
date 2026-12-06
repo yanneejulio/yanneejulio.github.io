@@ -1070,3 +1070,18 @@ a.pouso:hover, a.pouso:focus-visible {
   text-transform: uppercase; color: var(--cor-destaque); font-weight: 500;
 }
 @media (prefers-reduced-motion: reduce) { a.pouso:hover { transform: none; } }
+
+/* hospedagem: faixa de preço, filtro e legenda */
+.hospedagem__filtros { margin: 1.5rem 0 0; }
+.hospedagem__filtros .filtro { letter-spacing: .14em; min-width: 3.2rem; }
+.pouso__topo { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; }
+.pouso__preco {
+  flex: 0 0 auto; font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.pouso__preco b { font-weight: 600; color: var(--cor-destaque); }
+.pouso__preco i { font-style: normal; color: var(--cor-borda); }
+.hospedagem__legenda {
+  margin: 1.8rem auto 0; text-align: center; max-width: 620px;
+  font-size: .8rem; line-height: 1.7; color: var(--cor-texto-suave);
+}

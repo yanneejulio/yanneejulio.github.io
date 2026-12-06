@@ -164,6 +164,9 @@
             "ordem": {
               ".validate": "newData.isNumber()"
             },
+            "preco": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+            },
             "$outro": {
               ".validate": false
             }

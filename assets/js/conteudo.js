@@ -113,43 +113,72 @@ window.CONTEUDO = {
 
   /* ---------- ONDE FICAR ----------
      Sugestões de hospedagem na região. A lista que vale é a da Área
-     dos noivos (aba Textos do site › Onde ficar): estas aqui são só
-     as sugestões de partida, que entram quando você clica em
-     "Carregar sugestões" lá no painel.
+     dos noivos (aba Textos do site › Onde ficar): estas aqui são as
+     sugestões de partida, que entram pelo botão do painel.
      Levantadas em dez/2026 em sites oficiais e de reserva. NÃO foi
      conferida disponibilidade para a data nem negociado desconto.
+
+     preco: 1 a 4 cifrões, pela diária de casal encontrada em dez/2026
+       1 = até R$ 350 · 2 = R$ 350 a 600 · 3 = R$ 600 a 1.000 · 4 = mais
+       É uma estimativa: muda com a data, e no feriado costuma subir.
      link: site oficial quando existe; senão, a busca do lugar no
-     Google Maps (que mostra telefone, fotos e como reservar).       */
+       Google Maps (que mostra telefone, fotos e como reservar).     */
   hospedagem: {
     titulo: 'Onde ficar',
     texto: 'Algumas opções na região para quem quiser passar a noite. ' +
            'São só sugestões: reservas e valores são direto com cada lugar.',
+    legenda: '$ até R$ 350 · $$ R$ 350 a 600 · $$$ R$ 600 a 1.000 · $$$$ acima de R$ 1.000',
+    legendaNota: 'Diária para casal, valores aproximados. Em feriado costumam subir.',
     sugestoes: [
-      { regiao: 'Itaipava', nome: 'Pousada Boutique Itaipava',
-        texto: 'Pousada de charme para casais, com lareira, piscina e bistrô.',
-        link: 'https://www.pousadaboutiqueitaipava.com.br/' },
-      { regiao: 'Itaipava', nome: 'Quinta da Paz',
-        texto: 'Resort em meio à mata, com spa, piscina aquecida e restaurantes.',
-        link: 'https://quintadapaz.com.br/' },
-      { regiao: 'Itaipava', nome: 'Castelo de Itaipava',
+      { regiao: 'Pertinho da festa · BR-040, Km 69', nome: 'Hotel Caminhos de Itaipava', preco: 2,
+        texto: 'Hotel de chalés com piscinas e cachoeira, na mesma altura da BR-040 que a Casa do Lago.',
+        link: 'https://www.voahoteis.com.br/caminhos-de-itaipava' },
+      { regiao: 'Pertinho da festa · BR-040, Km 69', nome: 'Kastel Pedra Bonita', preco: 2,
+        texto: 'Hotel com chalés, piscina coberta e sauna, também no Km 69 da BR-040.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Kastel%20Pedra%20Bonita%20hotel%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Itaipava', nome: 'Bomtempo Itaipava Hotel', preco: 1,
+        texto: 'Hotel de lazer com boa estrutura e tarifa que costuma ser das mais baixas da região.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Bomtempo%20Itaipava%20Hotel%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Itaipava', nome: 'Itaipava Cama e Café', preco: 1,
+        texto: 'Cama e café simples e bem avaliado.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Itaipava%20Cama%20e%20Caf%C3%A9%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Itaipava', nome: 'Pouso Donana Cama e Café', preco: 1,
+        texto: 'Cama e café na Estrada União e Indústria.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Pouso%20Donana%20Cama%20e%20Caf%C3%A9%20Itaipava%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Itaipava', nome: 'Kastel Itaipava Centro Hotel', preco: 2,
+        texto: 'Opção simples, no centrinho de Itaipava.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Kastel%20Itaipava%20Centro%20Hotel%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Itaipava', nome: 'Castelo de Itaipava', preco: 2,
         texto: 'Hotel grande em estilo castelo, à beira da BR-040, com restaurante.',
         link: 'https://www.google.com/maps/search/?api=1&query=Castelo%20de%20Itaipava%20Hotel%2C%20Petr%C3%B3polis%20RJ' },
-      { regiao: 'Itaipava', nome: 'Villa Itaipava Resort',
-        texto: 'Resort grande, com estrutura para grupos e famílias, também na BR-040.',
-        link: 'https://www.google.com/maps/search/?api=1&query=Villa%20Itaipava%20Resort%20%26%20Conventions%2C%20Petr%C3%B3polis%20RJ' },
-      { regiao: 'Itaipava', nome: 'Hotel Granja Brasil Resort',
+      { regiao: 'Itaipava', nome: 'Hotel Granja Brasil Resort', preco: 2,
         texto: 'Resort com spa, perto do comércio e dos restaurantes de Itaipava.',
         link: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Granja%20Brasil%20Resort%20Itaipava%2C%20Petr%C3%B3polis%20RJ' },
-      { regiao: 'Itaipava', nome: 'Pousada Parador Santarém',
+      { regiao: 'Itaipava', nome: 'Villa Itaipava Resort', preco: 2,
+        texto: 'Resort grande, com estrutura para grupos e famílias, também na BR-040.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Villa%20Itaipava%20Resort%20%26%20Conventions%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Itaipava', nome: 'Pousada Parador Santarém', preco: 3,
         texto: 'Pousada de charme em área verde, de frente para um lago.',
         link: 'https://www.google.com/maps/search/?api=1&query=Pousada%20Parador%20Santar%C3%A9m%20Itaipava%2C%20Petr%C3%B3polis%20RJ' },
-      { regiao: 'Itaipava', nome: 'Kastel Itaipava Centro Hotel',
-        texto: 'Opção mais simples e econômica, no centrinho de Itaipava.',
-        link: 'https://www.google.com/maps/search/?api=1&query=Kastel%20Itaipava%20Centro%20Hotel%2C%20Petr%C3%B3polis%20RJ' },
-      { regiao: 'Corrêas', nome: 'Pousada da Alcobaça',
+      { regiao: 'Itaipava', nome: 'Pousada Boutique Itaipava', preco: 3,
+        texto: 'Pousada de charme para casais, com lareira, piscina e bistrô.',
+        link: 'https://www.pousadaboutiqueitaipava.com.br/' },
+      { regiao: 'Itaipava', nome: 'Quinta da Paz', preco: 4,
+        texto: 'Resort em meio à mata, com spa, piscina aquecida e restaurantes.',
+        link: 'https://quintadapaz.com.br/' },
+      { regiao: 'Nogueira', nome: 'Pousada Sítio Sossego', preco: 1,
+        texto: 'Pousada familiar com piscina e café da manhã.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Pousada%20S%C3%ADtio%20Sossego%20Nogueira%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Corrêas', nome: 'Pousada da Alcobaça', preco: 3,
         texto: 'Casarão clássico com jardim e restaurante.',
         link: 'https://www.google.com/maps/search/?api=1&query=Pousada%20da%20Alcoba%C3%A7a%20Corr%C3%AAas%2C%20Petr%C3%B3polis%20RJ' },
-      { regiao: 'Centro histórico de Petrópolis', nome: 'Hotel Solar do Império',
+      { regiao: 'Centro histórico de Petrópolis', nome: 'Hotel Grão Pará', preco: 1,
+        texto: 'Hotel tradicional no centro histórico, com café da manhã.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Gr%C3%A3o%20Par%C3%A1%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Centro histórico de Petrópolis', nome: 'Pousada 14 Bis', preco: 1,
+        texto: 'Pousada perto do Museu Imperial.',
+        link: 'https://www.google.com/maps/search/?api=1&query=Pousada%2014%20Bis%2C%20Petr%C3%B3polis%20RJ' },
+      { regiao: 'Centro histórico de Petrópolis', nome: 'Hotel Solar do Império', preco: 3,
         texto: 'Hotel boutique em casarão histórico na Av. Koeler, perto do Museu Imperial.',
         link: 'https://www.google.com/maps/search/?api=1&query=Hotel%20Solar%20do%20Imp%C3%A9rio%2C%20Petr%C3%B3polis%20RJ' }
     ]

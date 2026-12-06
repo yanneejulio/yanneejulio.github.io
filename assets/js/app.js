@@ -210,7 +210,11 @@
   function pintarInformacoes() {
     var lista = publicado() ? emLista(TEXTOS.informacoes) : (C.informacoes || []);
     var secao = $('#informacoes').closest('section');
-    if (secao) secao.classList.toggle('oculto', !lista.length);
+    /* a seção só some se não houver nem informações nem hospedagem:
+       o "Onde ficar" mora dentro dela                                 */
+    var temPouso = publicado() && emLista(TEXTOS.hospedagens).length > 0;
+    if (secao) secao.classList.toggle('oculto', !lista.length && !temPouso);
+    $('#informacoes').classList.toggle('oculto', !lista.length);
     $('#informacoes').innerHTML = lista.map(function (i) {
       return '<article class="cartao">' +
         '<div class="cartao__icone">' + icone(i.icone) + '</div>' +
@@ -230,6 +234,15 @@
 
   /* Onde ficar: cartões de hospedagem, agrupados por região.
      Só aparece depois que os noivos publicam a lista no painel. */
+  var filtroPreco = 0;      /* 0 = todas as faixas */
+
+  function cifroes(n) {
+    n = Math.max(0, Math.min(4, Number(n) || 0));
+    if (!n) return '';
+    return '<span class="pouso__preco" role="img" aria-label="Faixa de preço ' + n + ' de 4">' +
+           '<b>' + '$$$$'.slice(0, n) + '</b><i>' + '$$$$'.slice(n) + '</i></span>';
+  }
+
   function pintarHospedagem() {
     var lista = publicado() ? emLista(TEXTOS.hospedagens) : [];
     var caixa = $('#hospedagem');
@@ -240,7 +253,26 @@
     $('#hospedagem-titulo').textContent = H.titulo || 'Onde ficar';
     $('#hospedagem-texto').textContent  = H.texto || '';
 
-    /* agrupa por região, na ordem em que cada uma aparece pela primeira vez */
+    /* filtro por faixa: só aparece se alguma hospedagem tiver preço marcado */
+    var faixas = [1, 2, 3, 4].filter(function (n) {
+      return lista.some(function (x) { return Number(x.preco) === n; });
+    });
+    if (faixas.indexOf(filtroPreco) === -1) filtroPreco = 0;
+    var barra = $('#hospedagem-filtros');
+    barra.classList.toggle('oculto', faixas.length < 2);
+    barra.innerHTML =
+      '<button type="button" class="filtro" data-preco="0" aria-pressed="' + (filtroPreco === 0) + '">Todas</button>' +
+      faixas.map(function (n) {
+        return '<button type="button" class="filtro" data-preco="' + n + '" aria-pressed="' + (filtroPreco === n) +
+               '" aria-label="Faixa de preço ' + n + ' de 4">' + '$$$$'.slice(0, n) + '</button>';
+      }).join('');
+    $('#hospedagem-legenda').classList.toggle('oculto', !faixas.length);
+    $('#hospedagem-legenda').innerHTML = faixas.length
+      ? escapar(H.legenda || '') + (H.legendaNota ? '<br>' + escapar(H.legendaNota) : '')
+      : '';
+
+    /* agrupa por região, na ordem em que cada uma aparece pela primeira vez;
+       dentro da região, da mais barata para a mais cara                      */
     var ordem = [], grupos = {};
     lista.forEach(function (x) {
       var r = (x.regiao || '').trim();
@@ -249,14 +281,21 @@
     });
 
     $('#hospedagens').innerHTML = ordem.map(function (r) {
+      var itens = grupos[r]
+        .filter(function (x) { return !filtroPreco || Number(x.preco) === filtroPreco; })
+        .sort(function (a, b) {
+          return ((Number(a.preco) || 9) - (Number(b.preco) || 9)) || ((a.ordem || 0) - (b.ordem || 0));
+        });
+      if (!itens.length) return '';
       return '<div class="hospedagem__grupo">' +
         (r ? '<h4 class="hospedagem__regiao">' + escapar(r) + '</h4>' : '') +
         '<div class="hospedagem__lista">' +
-        grupos[r].map(function (x) {
+        itens.map(function (x) {
           var link = /^https?:\/\//i.test(x.link || '') ? x.link : '';
           var noMapa = /google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(link);
           var miolo =
-            '<strong class="pouso__nome">' + escapar(x.nome) + '</strong>' +
+            '<span class="pouso__topo"><strong class="pouso__nome">' + escapar(x.nome) + '</strong>' +
+              cifroes(x.preco) + '</span>' +
             (x.texto ? '<span class="pouso__texto">' + escapar(x.texto) + '</span>' : '') +
             (link ? '<span class="pouso__ir">' + (noMapa ? 'Ver no mapa' : 'Ver o site') +
                     ' <span aria-hidden="true">&rarr;</span></span>' : '');
@@ -267,6 +306,13 @@
         '</div></div>';
     }).join('');
   }
+
+  $('#hospedagem-filtros').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-preco]');
+    if (!b) return;
+    filtroPreco = Number(b.dataset.preco) || 0;
+    pintarHospedagem();
+  });
 
   function pintarTextos() {
     pintarHistoria();

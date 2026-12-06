@@ -163,6 +163,18 @@ apague o que não servir e ajuste os textos antes de divulgar.
 Em cada lugar, o campo **Link** aceita o site, uma página de reserva ou
 um link do Google Maps (aí o cartão mostra "Ver no mapa").
 
+Cada lugar tem também uma **faixa de preço**, de um a quatro cifrões,
+pela diária de casal: $ até R$ 350 · $$ até R$ 600 · $$$ até R$ 1.000 ·
+$$$$ acima disso. No site, os cartões aparecem do mais barato para o
+mais caro dentro de cada região, e o convidado pode filtrar por faixa.
+As faixas das sugestões são estimativas de dezembro de 2026, tiradas de
+sites de reserva; em feriado os valores sobem. Ajuste como achar melhor.
+
+Quando o `conteudo.js` trouxer sugestões que ainda não estão na sua
+lista, o painel avisa e oferece o botão **Trazer para a lista**. Ele só
+acrescenta: o que você já editou ou apagou não é mexido — mas um lugar
+que você apagou e que continua nas sugestões volta a ser oferecido.
+
 ## Contato e prévia do link
 
 - Os WhatsApps do rodapé ficam em `conteudo.js`, em `contato.whatsapps`
