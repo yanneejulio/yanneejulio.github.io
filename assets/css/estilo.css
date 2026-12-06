@@ -211,6 +211,9 @@ body.capa-com-foto .topo:not(.topo--fixo) .mais span { background: var(--cor-tex
 .hero::before {
   content: ''; position: absolute;
   inset: clamp(14px, 3.2vw, 34px);
+  /* o alto da moldura começa logo abaixo do menu (68px), para a
+     linha não atravessar os nomes e os links do topo            */
+  top: calc(68px + env(safe-area-inset-top, 0px) + 8px);
   border: 1px solid var(--cor-destaque);
   opacity: .32;
   pointer-events: none;
@@ -999,6 +1002,7 @@ section[id] { scroll-margin-top: 80px; }
   line-height: 1.4;
 }
 body.tem-tarja .topo { top: var(--altura-tarja, 28px); }
+body.tem-tarja .hero::before { top: calc(68px + var(--altura-tarja, 28px) + 8px); }
 
 /* ---------- ANIMAÇÃO DE ENTRADA ---------- */
 .aparece { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
