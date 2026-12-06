@@ -555,7 +555,9 @@ chamada, o texto do convite, a assinatura e a mensagem do WhatsApp.
   `DTSTART` e `DTEND` do arquivo `assets/casamento.ics` (elas estão no
   horário de Greenwich: 15h de Brasília = 18h).
 - A imagem que aparece quando o link é colado no WhatsApp é
-  `assets/img/capa-convite.png`.
+  `assets/img/capa-convite.jpg`. Ao colar o link, espere a prévia com a
+  imagem aparecer em cima do campo de digitar e só então envie: quem envia
+  antes disso manda o link "pelado".
 
 ---
 
