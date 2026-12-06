@@ -242,7 +242,9 @@
   var audio = null, botaoSom = $('#som');
   if (CV.musica) {
     audio = new Audio(CV.musica);
-    audio.loop = true; audio.preload = 'none'; audio.volume = .55;
+    audio.loop = true;
+    audio.preload = 'metadata';          /* só o cabeçalho: a música em si baixa quando a pessoa toca no lacre */
+    /* o volume já vem ajustado no próprio arquivo: o iPhone ignora audio.volume */
     function marcar(tocando) {
       botaoSom.setAttribute('aria-pressed', tocando);
       botaoSom.setAttribute('aria-label', tocando ? 'Desligar a música' : 'Ligar a música');

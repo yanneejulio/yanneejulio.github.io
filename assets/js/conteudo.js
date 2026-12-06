@@ -67,7 +67,7 @@ window.CONTEUDO = {
     /* mensagem que acompanha o link no WhatsApp ({link} vira o endereço) */
     mensagem: 'Com muito carinho, este é o convite do nosso casamento. Toque para abrir:\n{link}\n\nYanne e Júlio',
     duracaoHoras: 8,
-    musica: ''
+    musica: 'assets/musica.mp3'
   },
 
   /* ---------- NOSSA HISTÓRIA ----------

@@ -547,10 +547,12 @@ Para mudar, use **Editar** na família e preencha o "Nome da família".
 Os textos ficam no `conteudo.js`, bloco `convite`: a frase da bênção, a
 chamada, o texto do convite, a assinatura e a mensagem do WhatsApp.
 
-- **Música**: coloque o arquivo `.mp3` na pasta `assets` e escreva o caminho
-  em `musica` (ex.: `'assets/musica.mp3'`). Ela começa quando a pessoa toca
-  no lacre, e aparece um botão para desligar. Vazio = sem música. Use uma
-  música que vocês tenham o direito de usar.
+- **Música**: está em `assets/musica.mp3` (o caminho fica em `musica`, no
+  `conteudo.js`). Ela começa quando a pessoa toca no lacre, e aparece um
+  botão para desligar. Para trocar, substitua o arquivo por outro `.mp3`
+  com o mesmo nome; para tirar, deixe `musica: ''`. O volume vem do próprio
+  arquivo (o iPhone não deixa o site ajustar), então use um arquivo que não
+  esteja alto demais.
 - **Agenda**: se a data ou o horário mudarem, troque também as linhas
   `DTSTART` e `DTEND` do arquivo `assets/casamento.ics` (elas estão no
   horário de Greenwich: 15h de Brasília = 18h).
