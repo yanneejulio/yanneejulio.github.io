@@ -19,6 +19,7 @@ Custo: **R$ 0,00** — só o domínio, se quiser um.
 | Galeria de fotos | `#galeria` |
 | Perguntas frequentes | `#faq` |
 | Área dos noivos, com senha | `admin.html` (menu ⋮ do site) |
+| Convite interativo, com um link por família | `convite.html` |
 
 ---
 
@@ -500,6 +501,64 @@ A assinatura é um desenho, não uma fonte: ela continuará escrita
 "Yanne e Júlio". Para outro texto na mesma letra, peça o arquivo à
 designer.
 
+---
+
+## O convite interativo
+
+Além do site, cada família recebe um **convite**: uma página separada
+(`convite.html`) que abre como um envelope fechado com o lacre do YJ. Ao
+tocar no lacre, o envelope abre e aparece o convite, no desenho do Save the
+Date (papel claro, assinatura e a aquarela da Casa do Lago).
+
+O que tem dentro, de cima para baixo: os nomes de quem foi convidado, o texto
+do convite, a contagem regressiva, o local com **Ver no mapa** e **Waze**
+(os mesmos botões do site), **Salvar na agenda**, a programação, o prazo para
+confirmar e o botão **Confirmar presença**, que leva ao site já com a família
+aberta — a pessoa não precisa procurar o nome.
+
+### Como mandar
+
+Na Área dos noivos, aba **Convidados**, cada família tem o botão **Convite**.
+Ele mostra como o nome vai aparecer no envelope e traz três atalhos:
+
+- **Enviar pelo WhatsApp** — abre o WhatsApp com a mensagem pronta; é só
+  escolher a conversa.
+- **Copiar link** / **Copiar mensagem** — para colar onde quiser.
+- **Ver o convite** — abre o convite daquela família para você conferir.
+
+**Baixar links dos convites** gera uma planilha com o link de todas as
+famílias de uma vez.
+
+Cada família tem o seu link (termina em `?f=` e o código dela). Não mande o
+link de uma família para outra: o nome no envelope e a confirmação são os
+daquela família.
+
+### O nome no envelope
+
+- Uma pessoa só: o nome completo.
+- Família com "Nome da família" preenchido: **Família Dias**.
+- Sem nome de família: os primeiros nomes (**Jane, César e Érika**; com
+  mais de três, **Ana, Bruno e família**).
+
+Para mudar, use **Editar** na família e preencha o "Nome da família".
+
+### Textos, música e agenda
+
+Os textos ficam no `conteudo.js`, bloco `convite`: a frase da bênção, a
+chamada, o texto do convite, a assinatura e a mensagem do WhatsApp.
+
+- **Música**: coloque o arquivo `.mp3` na pasta `assets` e escreva o caminho
+  em `musica` (ex.: `'assets/musica.mp3'`). Ela começa quando a pessoa toca
+  no lacre, e aparece um botão para desligar. Vazio = sem música. Use uma
+  música que vocês tenham o direito de usar.
+- **Agenda**: se a data ou o horário mudarem, troque também as linhas
+  `DTSTART` e `DTEND` do arquivo `assets/casamento.ics` (elas estão no
+  horário de Greenwich: 15h de Brasília = 18h).
+- A imagem que aparece quando o link é colado no WhatsApp é
+  `assets/img/capa-convite.png`.
+
+---
+
 ## Checklist antes de mandar o convite
 
 - [ ] Nomes, data e horários corretos em `conteudo.js`
@@ -515,6 +574,7 @@ designer.
 - [ ] Confirmação de presença enviada como teste, e aparecendo no painel
 - [ ] Site aberto no celular — é onde 90% dos convidados vão acessar
 - [ ] Prazo de confirmação conferido
+- [ ] Convite aberto no celular pelo botão **Ver o convite** de uma família, até confirmar
 - [ ] Foto de capa, se for usar (a capa também funciona bem sem foto)
 
 ---

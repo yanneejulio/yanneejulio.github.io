@@ -46,6 +46,30 @@ window.CONTEUDO = {
   /* ---------- FRASE DE ABERTURA ---------- */
   frase: 'Vamos nos casar, e queremos você por perto.',
 
+  /* ---------- CONVITE INTERATIVO (convite.html) ----------
+     A página que vocês mandam para cada família: abre com um
+     envelope lacrado e, ao tocar no lacre, mostra o convite.
+     O link de cada família sai do painel (aba Convidados › Convite).
+
+     bencao / chamada: as duas linhas em volta dos nomes.
+     texto:   o corpo do convite. PROVISÓRIO — troquem pelo de vocês.
+     duracaoHoras: usado só no "Salvar na agenda", para o fim do evento.
+     musica:  caminho de um arquivo .mp3 (ex.: 'assets/musica.mp3').
+              Vazio = sem música e sem o botão de som.                */
+  convite: {
+    dica: 'Toque no lacre para abrir',
+    paraQuem: 'Um convite para',
+    bencao: 'Com a bênção de Deus e de nossos pais',
+    chamada: 'convidamos você para celebrar o nosso casamento',
+    texto: 'Com imensa alegria, queremos dividir com você um dos dias mais importantes das nossas vidas. ' +
+           'Cada convidado foi escolhido com carinho, e a sua presença é o que vai deixar esse dia completo.',
+    assinatura: 'Com carinho, Yanne e Júlio',
+    /* mensagem que acompanha o link no WhatsApp ({link} vira o endereço) */
+    mensagem: 'Com muito carinho, este é o convite do nosso casamento. Toque para abrir:\n{link}\n\nYanne e Júlio',
+    duracaoHoras: 8,
+    musica: ''
+  },
+
   /* ---------- NOSSA HISTÓRIA ----------
      Quantos momentos quiser. Para esconder a seção, deixe [] */
   historia: {

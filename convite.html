@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Convite · Yanne e Júlio</title>
+  <meta name="description" content="Você é nosso convidado. Toque para abrir o convite.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Prévia ao mandar o link no WhatsApp. Se o endereço do site mudar,
+       troque as duas linhas de og:url e og:image.                       -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yanne e Júlio">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Você é nosso convidado · Yanne e Júlio">
+  <meta property="og:description" content="01.11.2027 · Casa do Lago, Itaipava. Toque para abrir o convite.">
+  <meta property="og:url" content="https://yanneejulio.github.io/convite.html">
+  <meta property="og:image" content="https://yanneejulio.github.io/assets/img/capa-convite.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f5f2">
+
+  <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/icone-180.png" sizes="180x180">
+  <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fontes/quicksand-400.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/convite-papel.jpg">
+  <link rel="stylesheet" href="assets/css/tema.css?v=16">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=16">
+  <link rel="stylesheet" href="assets/css/convite.css?v=16">
+  <noscript><style>.envelope{display:none}.convite{opacity:1;transform:none}body.fechado{overflow:auto}</style></noscript>
+</head>
+<body class="pagina-convite fechado">
+
+<!-- ===================== ENVELOPE ===================== -->
+<div class="envelope" id="envelope">
+  <div class="envelope__papel">
+    <!-- dobras de baixo do envelope -->
+    <svg class="envelope__dobras" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 100 L50 47 L100 100" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <!-- aba de cima -->
+    <div class="envelope__aba" id="aba">
+      <div class="envelope__aba-papel"></div>
+      <svg class="envelope__aba-fio" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3.5 0 L50 93 L96.5 0" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <button type="button" class="lacre" id="lacre" aria-label="Abrir o convite">
+      <span class="lacre__mono" id="lacre-mono" aria-hidden="true"></span>
+    </button>
+
+    <div class="envelope__para" id="env-bloco" aria-live="polite">
+      <span class="envelope__rotulo" id="env-rotulo"></span>
+      <strong class="envelope__nome" id="env-nome"></strong>
+    </div>
+
+    <p class="envelope__dica" id="env-dica"></p>
+  </div>
+</div>
+
+<!-- ===================== CONVITE ===================== -->
+<main class="convite" id="convite">
+
+  <!-- capa, no desenho do save the date -->
+  <section class="cv-capa">
+    <div class="cv-capa__texto">
+      <span class="monograma cv-capa__mono" aria-hidden="true"></span>
+      <p class="cv-rotulo" id="cv-bencao"></p>
+      <h1 class="cv-nomes" id="cv-nomes" tabindex="-1"></h1>
+      <p class="cv-rotulo" id="cv-chamada"></p>
+      <p class="cv-data" id="cv-data"></p>
+      <p class="cv-local" id="cv-local"></p>
+    </div>
+    <img class="cv-aquarela" src="assets/img/convite-aquarela.webp" width="720" height="468"
+         alt="Aquarela da Casa do Lago, com as montanhas ao fundo">
+  </section>
+
+  <!-- para quem é -->
+  <section class="cv-bloco cv-bloco--para oculto" id="cv-para">
+    <span class="cv-olho" id="cv-para-rotulo"></span>
+    <p class="cv-convidados" id="cv-convidados"></p>
+  </section>
+
+  <!-- texto do convite -->
+  <section class="cv-bloco">
+    <div class="ornamento" aria-hidden="true"><span class="sprig"></span></div>
+    <p class="cv-texto" id="cv-texto"></p>
+    <p class="cv-assinatura" id="cv-assinatura"></p>
+  </section>
+
+  <!-- contagem -->
+  <section class="cv-bloco cv-bloco--alt">
+    <span class="cv-olho">Faltam</span>
+    <div class="cv-contagem" id="cv-contagem" role="timer" aria-live="off"></div>
+  </section>
+
+  <!-- o dia -->
+  <section class="cv-bloco">
+    <span class="cv-olho">Onde e quando</span>
+    <h2 class="cv-titulo">O grande dia</h2>
+    <div class="cv-eventos" id="cv-eventos"></div>
+
+    <div class="cv-agenda">
+      <span class="cv-olho">Salvar na agenda</span>
+      <div class="cv-agenda__botoes">
+        <a class="botao botao--vazado botao--pequeno" id="agenda-google" target="_blank" rel="noopener">Google Agenda</a>
+        <a class="botao botao--vazado botao--pequeno" id="agenda-ics" href="assets/casamento.ics">Apple · Outlook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- programação -->
+  <section class="cv-bloco cv-bloco--alt">
+    <span class="cv-olho">Como vai ser</span>
+    <h2 class="cv-titulo">Programação</h2>
+    <ol class="cv-programa" id="cv-programa"></ol>
+  </section>
+
+  <!-- confirmar -->
+  <section class="cv-bloco cv-bloco--rsvp">
+    <div class="ornamento" aria-hidden="true"><span class="sprig"></span></div>
+    <h2 class="cv-titulo">Confirme sua presença</h2>
+    <p class="cv-prazo" id="cv-prazo"></p>
+    <a class="botao botao--largo" id="cv-confirmar" href="index.html#confirmar">Confirmar presença</a>
+    <p class="cv-links">
+      <a id="cv-link-presentes" href="index.html#presentes">Lista de presentes</a>
+      <span aria-hidden="true">·</span>
+      <a id="cv-link-ficar" href="index.html#info">Onde ficar</a>
+      <span aria-hidden="true">·</span>
+      <a id="cv-link-site" href="index.html">Site completo</a>
+    </p>
+  </section>
+
+  <footer class="cv-rodape">
+    <span class="monograma cv-rodape__mono" aria-hidden="true"></span>
+    <div class="cv-rodape__nomes" id="cv-rodape-nomes" aria-hidden="true"></div>
+    <p class="cv-rodape__data" id="cv-rodape-data"></p>
+  </footer>
+</main>
+
+<!-- botão de som: só aparece se houver música configurada -->
+<button type="button" class="som oculto" id="som" aria-pressed="false" aria-label="Ligar a música">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="som__on" d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/><path class="som__off" d="M4 12h16"/></svg>
+</button>
+
+<script src="assets/js/conteudo.js?v=16"></script>
+<script src="assets/js/marca.js?v=16"></script>
+<script src="assets/js/convidados.js?v=16"></script>
+<script src="assets/js/firebase-config.js?v=16"></script>
+<script src="assets/js/dados.js?v=16"></script>
+<script src="assets/js/convite.js?v=16"></script>
+</body>
+</html>

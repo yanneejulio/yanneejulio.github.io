@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icone-180.png" sizes="180x180">
-  <link rel="stylesheet" href="assets/css/tema.css?v=15">
-  <link rel="stylesheet" href="assets/css/estilo.css?v=15">
+  <link rel="stylesheet" href="assets/css/tema.css?v=16">
+  <link rel="stylesheet" href="assets/css/estilo.css?v=16">
   <style>
     body { background: var(--cor-fundo-alt); }
 
@@ -88,6 +88,11 @@
     }
     .mini:hover { border-color: var(--cor-destaque); color: var(--cor-destaque); }
     .mini--perigo:hover { border-color: var(--cor-erro); color: var(--cor-erro); }
+    .convite-previa { background: var(--cor-fundo-alt); border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      padding: 1.1rem 1rem; text-align: center; margin-top: 1rem; }
+    .convite-previa__rotulo { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--cor-texto-suave); margin-bottom: .35rem; }
+    .convite-previa__nome { font-weight: 400; font-size: 1.25rem; letter-spacing: .05em; color: var(--cor-destaque); }
     .mini--forte { background: var(--cor-destaque); border-color: var(--cor-destaque); color: #fff; }
     .mini--forte:hover { background: var(--cor-destaque-escuro); border-color: var(--cor-destaque-escuro); color: #fff; }
 
@@ -329,6 +334,7 @@
     <input type="search" id="busca" placeholder="Buscar...">
     <button class="mini" id="exportar">Baixar planilha (CSV)</button>
     <button class="mini mini--forte oculto" id="novo-item">+ Novo presente</button>
+    <button class="mini oculto" id="links-convites">Baixar links dos convites</button>
     <button class="mini mini--forte oculto" id="nova-familia">+ Nova família</button>
   </div>
 
@@ -436,6 +442,36 @@
   </div>
 </div>
 
+<!-- ============ JANELA DO CONVITE DA FAMÍLIA ============ -->
+<div class="janela" id="janela-convite" role="dialog" aria-modal="true" aria-labelledby="convite-janela-titulo" hidden>
+  <div class="janela__caixa">
+    <button class="janela__fechar" id="convite-fechar" aria-label="Fechar">&times;</button>
+    <h2 class="janela__titulo" id="convite-janela-titulo">Convite</h2>
+    <p class="bloco__sub" id="convite-pessoas"></p>
+
+    <div class="convite-previa">
+      <span class="convite-previa__rotulo">No envelope vai aparecer</span>
+      <strong class="convite-previa__nome" id="convite-envelope"></strong>
+    </div>
+    <p class="campo__ajuda" style="margin:.5rem 0 1.4rem">Para mudar esse nome, use <strong>Editar</strong> e preencha
+      o "Nome da família". Ex.: <em>Dias</em> vira "Família Dias".</p>
+
+    <div class="campo">
+      <label class="campo__rotulo" for="convite-link">Link deste convite</label>
+      <input type="text" id="convite-link" readonly>
+    </div>
+
+    <a class="botao botao--largo" id="convite-whats" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">
+      <button type="button" class="mini" id="convite-copiar" style="flex:1;padding:.6rem">Copiar link</button>
+      <button type="button" class="mini" id="convite-copiar-msg" style="flex:1;padding:.6rem">Copiar mensagem</button>
+      <a class="mini" id="convite-ver" target="_blank" rel="noopener" style="flex:1;padding:.6rem;text-align:center;text-decoration:none">Ver o convite</a>
+    </div>
+    <p class="campo__ajuda" style="margin-top:1rem">O WhatsApp abre para você escolher a conversa.
+      Cada família tem o seu link: não mande o de uma para outra.</p>
+  </div>
+</div>
+
 <!-- ============ JANELA DE EDIÇÃO DE TEXTO ============ -->
 <div class="janela" id="janela-texto" role="dialog" aria-modal="true" aria-labelledby="texto-janela-titulo" hidden>
   <div class="janela__caixa">
@@ -498,12 +534,12 @@
 
 <div class="aviso-flutuante" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/conteudo.js?v=15"></script>
-<script src="assets/js/marca.js?v=15"></script>
-<script src="assets/js/convidados.js?v=15"></script>
-<script src="assets/js/firebase-config.js?v=15"></script>
-<script src="assets/js/pix.js?v=15"></script>
-<script src="assets/js/dados.js?v=15"></script>
-<script src="assets/js/admin.js?v=15"></script>
+<script src="assets/js/conteudo.js?v=16"></script>
+<script src="assets/js/marca.js?v=16"></script>
+<script src="assets/js/convidados.js?v=16"></script>
+<script src="assets/js/firebase-config.js?v=16"></script>
+<script src="assets/js/pix.js?v=16"></script>
+<script src="assets/js/dados.js?v=16"></script>
+<script src="assets/js/admin.js?v=16"></script>
 </body>
 </html>

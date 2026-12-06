@@ -309,6 +309,7 @@
         /^(INPUT|TEXTAREA|SELECT)$/.test(foco.tagName)) return;
     $('#novo-item').classList.toggle('oculto', abaAtiva !== 'catalogo');
     $('#nova-familia').classList.toggle('oculto', abaAtiva !== 'convidados');
+    $('#links-convites').classList.toggle('oculto', abaAtiva !== 'convidados' || !familiasPublicadas());
     var semBarra = abaAtiva === 'resumo' || abaAtiva === 'pix' || abaAtiva === 'textos';
     $('#exportar').classList.toggle('oculto',
       semBarra || abaAtiva === 'catalogo' || abaAtiva === 'convidados');
@@ -773,6 +774,7 @@
                         : '<span class="etiqueta etiqueta--espera">Aguardando</span>') +
             (f.liberada ? '<br><span class="pilula" style="margin:.35rem 0 0">liberada após o prazo</span>' : '') + '</td>' +
           '<td style="white-space:nowrap">' +
+            '<button class="mini mini--forte" data-convite-familia="' + escapar(f.id) + '">Convite</button> ' +
             '<button class="mini" data-editar-familia="' + escapar(f.id) + '">Editar</button>' +
             (temPrazo
               ? ' <button class="mini' + (f.liberada ? '' : ' mini--forte') + '" data-liberar-familia="' + escapar(f.id) +
@@ -1604,6 +1606,9 @@
     } else if (d.editar) {
       abrirItem(d.editar);
 
+    } else if (d.conviteFamilia) {
+      abrirConvite(d.conviteFamilia);
+
     } else if (d.editarFamilia) {
       abrirFamilia(d.editarFamilia);
 
@@ -2052,7 +2057,11 @@
       });
     }
 
-    var csv = '﻿' + linhas.map(function (l) {
+    baixarCsv(nome, linhas);
+  });
+
+  function baixarCsv(nome, linhas) {
+    var csv = '\ufeff' + linhas.map(function (l) {
       return l.map(function (celula) {
         return '"' + String(celula == null ? '' : celula).replace(/"/g, '""') + '"';
       }).join(';');
@@ -2064,6 +2073,97 @@
     a.download = nome + '-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ============================================================
+     CONVITE DE CADA FAMÍLIA
+     ------------------------------------------------------------
+     Cada família tem o seu link: convite.html?f=CODIGO. O envelope
+     abre com o nome dela e o botão de confirmar já cai na família
+     certa. Aqui os noivos copiam o link ou mandam pelo WhatsApp.
+     ============================================================ */
+  function linkConvite(id) {
+    return location.origin + location.pathname.replace(/[^/]*$/, '') +
+           'convite.html?f=' + encodeURIComponent(id);
+  }
+
+  /* igual ao convite.js: como a família é chamada no envelope */
+  function nomeNoEnvelope(fam) {
+    var p = pessoasDaFamilia(fam);
+    if (!p.length) return '';
+    if (p.length === 1) return p[0].nome;
+    if (fam.rotulo) return /^fam[ií]lia\b/i.test(fam.rotulo) ? fam.rotulo : 'Família ' + fam.rotulo;
+    var primeiros = p.map(function (x) { return x.nome.split(' ')[0]; });
+    if (primeiros.length === 2) return primeiros.join(' e ');
+    if (primeiros.length === 3) return primeiros[0] + ', ' + primeiros[1] + ' e ' + primeiros[2];
+    return primeiros[0] + ', ' + primeiros[1] + ' e família';
+  }
+
+  function mensagemConvite(id) {
+    var modelo = (C.convite && C.convite.mensagem) ||
+      'Com muito carinho, este é o convite do nosso casamento. Toque para abrir:\n{link}';
+    return modelo.replace('{link}', linkConvite(id));
+  }
+
+  var janelaConvite = $('#janela-convite');
+  var conviteAberto = '';
+
+  function abrirConvite(id) {
+    var fam = LISTA.filter(function (f) { return f.id === id; })[0];
+    if (!fam) return;
+    conviteAberto = id;
+    $('#convite-janela-titulo').textContent = 'Convite · ' + rotuloFamilia(fam);
+    $('#convite-envelope').textContent = nomeNoEnvelope(fam);
+    $('#convite-pessoas').textContent = pessoasDaFamilia(fam).map(function (p) { return p.nome; }).join(', ');
+    $('#convite-link').value = linkConvite(id);
+    $('#convite-ver').href = linkConvite(id);
+    $('#convite-whats').href = 'https://wa.me/?text=' + encodeURIComponent(mensagemConvite(id));
+    janelaConvite.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { janelaConvite.classList.add('janela--aberta'); });
+  }
+  function fecharConvite() {
+    janelaConvite.classList.remove('janela--aberta');
+    setTimeout(function () { janelaConvite.hidden = true; }, 300);
+    document.body.style.overflow = '';
+  }
+  $('#convite-fechar').addEventListener('click', fecharConvite);
+  janelaConvite.addEventListener('click', function (e) { if (e.target === janelaConvite) fecharConvite(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !janelaConvite.hidden) fecharConvite();
+  });
+
+  function copiar(texto, campo) {
+    function feito() { aviso('Copiado. Agora é só colar na conversa.'); }
+    function naMao() {                              /* navegador sem permissão de copiar */
+      if (campo) { campo.focus(); campo.select(); }
+      try { if (document.execCommand('copy')) return feito(); } catch (e) {}
+      aviso('Não deu para copiar sozinho: selecione o link e copie.', true);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(feito).catch(naMao);
+    } else naMao();
+  }
+  $('#convite-copiar').addEventListener('click', function () {
+    copiar($('#convite-link').value, $('#convite-link'));
+  });
+  $('#convite-copiar-msg').addEventListener('click', function () {
+    copiar(mensagemConvite(conviteAberto), $('#convite-link'));
+  });
+  $('#convite-link').addEventListener('focus', function () { this.select(); });
+
+  /* planilha com o link de todas as famílias, para mandar em sequência */
+  $('#links-convites').addEventListener('click', function () {
+    var linhas = [['Familia', 'No envelope', 'Pessoas', 'Link do convite', 'Situacao']];
+    LISTA.forEach(function (fam) {
+      linhas.push([
+        rotuloFamilia(fam), nomeNoEnvelope(fam),
+        pessoasDaFamilia(fam).map(function (p) { return p.nome; }).join(', '),
+        linkConvite(fam.id),
+        estado.confirmacoes[fam.id] ? 'Respondeu' : 'Aguardando'
+      ]);
+    });
+    baixarCsv('links-dos-convites', linhas);
   });
 
 })();

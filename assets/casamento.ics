@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yanne e Julio//Casamento//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casamento-20271101@yanneejulio.github.io
+DTSTAMP:20261206T120000Z
+DTSTART:20271101T180000Z
+DTEND:20271102T020000Z
+SUMMARY:Casamento Yanne e Júlio
+LOCATION:Casa do Lago | Enfesta - BR-040\, Km 69\, Itaipava\, Petrópolis/RJ
+DESCRIPTION:Cerimônia às 15h00. Convite e informações: https://yanneejulio.github.io/
+URL:https://yanneejulio.github.io/
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Falta uma semana para o casamento de Yanne e Júlio
+END:VALARM
+END:VEVENT
+END:VCALENDAR

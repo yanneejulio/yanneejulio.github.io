@@ -528,7 +528,38 @@
                 .sort(function (a, b) { return (a.ordem || 0) - (b.ordem || 0); })
         : SEMENTE;
       montarIndice();
+      abrirDoConvite();
     });
+
+    /* ---------- quem chega pelo convite (index.html?f=ID#confirmar) ----------
+       O convite de cada família traz o código dela no endereço; aqui a
+       confirmação já abre na família certa, sem precisar procurar o nome. */
+    var idDoConvite = '';
+    try { idDoConvite = new URLSearchParams(location.search).get('f') || ''; } catch (e) {}
+    function abrirDoConvite() {
+      if (!idDoConvite) return;
+      var existe = LISTA.some(function (f) { return f.id === idDoConvite; });
+      if (!existe) return;                       /* código que não está na lista: fica a busca por nome */
+      var id = idDoConvite; idDoConvite = '';    /* só uma vez: depois a pessoa navega livre */
+      abrirFamilia(id, '');
+
+      /* a página ainda está montando as outras seções e o conteúdo se mexe:
+         leva a pessoa até os nomes dela, a menos que ela já tenha rolado */
+      var mexeu = false;
+      function marcou() { mexeu = true; }
+      ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, marcou, { once: true, passive: true });
+      });
+      function levar() {
+        if (mexeu) return;
+        var alvo = !$('#form-rsvp').classList.contains('oculto') ? $('#form-rsvp') : $('#rsvp-fechado');
+        var topo = document.querySelector('.topo');
+        var folga = (topo ? topo.getBoundingClientRect().bottom : 70) + 14;
+        window.scrollTo(0, alvo.getBoundingClientRect().top + window.pageYOffset - folga);
+      }
+      setTimeout(levar, 450);
+      setTimeout(levar, 1600);
+    }
 
     /* ---------- PRAZO PARA CONFIRMAR ----------
        Até a data-limite, qualquer convidado da lista confirma.
@@ -574,6 +605,18 @@
       var r = cfg && cfg.rsvp;
       if (r && r.prazoEm !== undefined) prazoEm = Number(r.prazoEm) || 0;   /* 0 = sem prazo */
       pintarPrazo();
+
+      /* a data pode chegar depois de a família já estar aberta (quem vem
+         pelo link do convite abre na hora): acerta a tela com o prazo real */
+      if (!familiaAtual) return;
+      var atual = LISTA.filter(function (f) { return f.id === familiaAtual.id; })[0] || familiaAtual;
+      var formAberto    = !$('#form-rsvp').classList.contains('oculto');
+      var fechadoAberto = !$('#rsvp-fechado').classList.contains('oculto');
+      if (formAberto && !podeConfirmar(atual)) mostrarFechado(atual);
+      else if (fechadoAberto && podeConfirmar(atual)) {
+        $('#rsvp-fechado').classList.add('oculto');
+        abrirFamilia(atual.id, '');
+      }
     });
 
     function mostrarFechado(fam) {
